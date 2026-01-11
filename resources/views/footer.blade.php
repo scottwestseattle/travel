@@ -28,33 +28,13 @@
 
 						<div style="margin:15px 0px 25px 0px" class="col-md-3">
 
-@if (true || (isset($showBooking) && $showBooking))
-					
-<ins class="bookingaff" 
-	data-aid="1535308" 
-	data-target_aid="1535308" 
-	data-prod="banner" 
-	data-width="200" 
-	data-height="200" 
-	data-banner_id="67896" 
-	data-lang="{{isset($geo) && $geo->isValid() ? $geo->language() : 'es-US'}}">
-	
-    <!-- Anything inside here will go away once widget is loaded. -->
-    <a href="//www.booking.com?aid=1535308">Booking.com</a>
-    <!-- end -->
-</ins>
-
-<script type="text/javascript">
-    (function(d, sc, u) {
-      var s = d.createElement(sc), p = d.getElementsByTagName(sc)[0];
-      s.type = 'text/javascript';
-      s.async = true;
-      s.src = u + '?v=' + (+new Date());
-      p.parentNode.insertBefore(s,p);
-      })(document, 'script', '//aff.bstatic.com/static/affiliate_base/js/flexiproduct.js');
-</script>
-
-@endif
+							@if (true || (isset($showBooking) && $showBooking))								
+								@if (defined('AFFLINK_BOOKING'))
+								<a href="{{AFFLINK_BOOKING}}" target="_blank" >
+									<img src="/img/Booking-Link-200x200.png" />
+								</a>
+								@endif
+							@endif
 
 						</div>
 
