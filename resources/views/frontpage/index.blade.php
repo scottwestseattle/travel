@@ -1,8 +1,10 @@
 @extends('layouts.frontpage')
-
 @section('content')
 
 @php
+
+// green: #40af59
+// blue:  #2b8ef7
 
 //
 // THIS IS THE FRONT PAGE
@@ -447,11 +449,11 @@ $sectionCount = 0;
 </div>
 
 <div id="content" style="display:default;">
-<div id="container" class="{{\App\Tools::getSafeArray($colors, $sectionCount++, 'sectionGray')}}" style="min-height:200px;" >
+<div id="container" class="sectionGray" style="min-height:200px;" >
 
 @if (!$showFullGallery)
 
-	<div class="text-center" style="margin-top:5px; background-color:#0878f8">
+	<div class="text-center" style="margin-top:5px; background-color:#2b8ef7">
 	<!-- booking affiliate code starts here -->
 		<a href="https://www.kqzyfj.com/click-101854777-17370157" target="_blank">
 		<img style="width: 98%; max-width: 500px;" src="/img/banners/banner-fp-top.png" alt="" border="0"/></a>
@@ -534,6 +536,8 @@ $sectionCount = 0;
 
 @if (($section = \App\Tools::getSection(SECTION_AFFILIATES, $sections)) != null)
 
+<div style="">
+
 @if ($geo->isLocalhost())
 
 	<h1 style="margin-bottom: 30px;" class="">Get Your Guide</h1>
@@ -574,6 +578,8 @@ $sectionCount = 0;
 		@lang('content.Show More Tours')
 	</a>
 </div>
+
+</div>
 @endif
 
 @endif
@@ -581,9 +587,9 @@ $sectionCount = 0;
 <!--------------------------------------------------------------------------------------->
 <!-- SECTION: Articles -->
 <!--------------------------------------------------------------------------------------->
-@if (isset($articles) && count($articles) > 0)
+@if (false && isset($articles) && count($articles) > 0)
 @if (($section = \App\Tools::getSection(SECTION_ARTICLES, $sections)) != null)
-<section class="{{\App\Tools::getSafeArray($colors, $sectionCount++, 'sectionGray')}}">
+<section class="sectionGreen">
 	<div class="container main-font" style="max-width:95%;">	
 		<div class="sectionHeader text-center">			
 						
@@ -806,7 +812,7 @@ box-shadow: 0px 1px 4px 0px rgba(0,0,0,0.1);
 <!--------------------------------------------------------------------------------------->
 
 @if (($section = \App\Tools::getSection(SECTION_TOURS, $sections)) != null)
-<section id="" class="{{\App\Tools::getSafeArray($colors, $sectionCount++, 'colorWhite')}}" style="padding-bottom: 50px;" >
+<section id="" class="sectionGray" style="padding-bottom: 50px;" >
 	<div class="container">	
 		<div class="text-center">			
 			
@@ -889,7 +895,7 @@ box-shadow: 0px 1px 4px 0px rgba(0,0,0,0.1);
 <!--------------------------------------------------------------------------------------->
 
 @if (($section = \App\Tools::getSection(SECTION_AFFILIATES, $sections)) != null)
-<section class="{{\App\Tools::getSafeArray($colors, $sectionCount++, 'colorWhite')}}">
+<section class="sectionOrange">
 <div class="container">	
 	<div style="margin-top: 0px;" class="sectionHeader text-center main-font">	
 	
@@ -956,7 +962,7 @@ box-shadow: 0px 1px 4px 0px rgba(0,0,0,0.1);
 <!--------------------------------------------------------------------------------------->
 
 @if (($section = \App\Tools::getSection(SECTION_COMMENTS, $sections)) != null)
-<section class="{{\App\Tools::getSafeArray($colors, $sectionCount++, 'colorWhite')}}">
+<section class="sectionGreen">
 
 @component('comments.comp-add-form', ['marginTop' => 0, 'backgroundColor' => 'sectionGreen'])@endcomponent
 
