@@ -451,33 +451,12 @@ $sectionCount = 0;
 
 @if (!$showFullGallery)
 
-	@if (false)
-	
-	<div class="text-center" style="padding: 25px 10px 0 10px;">
-		<a target="_blank" href="https://www.booking.com/index.html?aid=1535308">
-			<img style="border: 1px solid black; width:100%; max-width:500px;" src="/img/banners/banner-booking-fp.png" />
-		</a>
+	<div class="text-center" style="margin-top:5px; background-color:#0878f8">
+	<!-- booking affiliate code starts here -->
+		<a href="https://www.kqzyfj.com/click-101854777-17370157" target="_blank">
+		<img style="width: 98%; max-width: 500px;" src="/img/banners/banner-fp-top.png" alt="" border="0"/></a>
+	<!-- end of booking affiliate code -->
 	</div>
-	
-	@else
-	
-	<a href="https://www.booking.com/index.html?aid=1535308" target="_blank" >
-	<div class="text-center" style="padding-top: 5px;">
-		<div style="margin:auto; border: solid 1px #0f367c; line-height:75px; height:75px; width:100%; max-width:500px; 
-			xbackground-size:100%; xbackground-repeat: no-repeat; 
-			background-image:url('/img/banners/banner-booking-fp{{(false) ? 11 : $bannerIndex}}.png');">
-			<div style="text-align: right;">
-				<a style="margin: 5px 5px 0 0; vertical-align: top; background-color:#0f367c; color:white;" class="btn btn-info" 
-					href="https://www.booking.com/index.html?aid=1535308" target="_blank" role="button">
-					<div style="font-size:11px">@LANG('ads.Explore the world with')</div>
-					<div style="font-size:18px">Booking<span style="color:#449edd">@LANG('ads..com')</span></div>
-				</a> 
-			</div>
-		</div>
-	</div>	
-	</a>
-	
-	@endif
 	
 	@if (false)
 	<div class="text-center main-font">
@@ -533,6 +512,7 @@ $sectionCount = 0;
 <!-- SECTION: Logo without Welcome text -->
 <!--------------------------------------------------------------------------------------->
 
+@if (false)
 @if (true || ($section = \App\Tools::getSection(SECTION_LOGO, $sections)) != null)
 	@php
 		$p = '/img/theme1/logo-' . $domainName . '.png'; 
@@ -545,6 +525,7 @@ $sectionCount = 0;
 		</div>
 		</div>
 	@endif
+@endif
 @endif
 
 <!--------------------------------------------------------------------------------------->
@@ -917,30 +898,10 @@ box-shadow: 0px 1px 4px 0px rgba(0,0,0,0.1);
 
 		<!-- BOOKING AFFILIATE -->
 		<div style="float:left; margin:20px;">
-
-			<ins class="bookingaff" 
-				data-aid="1535322" 
-				data-target_aid="1535306" 
-				data-prod="banner" 
-				data-width="300" 
-				data-height="250" 
-				data-lang="{{$geo->isValid() ? $geo->language() : 'es-US'}}">
-				<!-- Anything inside will go away once widget is loaded. -->
-				<a href="//www.booking.com?aid=1535306">Booking.com</a>
-			</ins>
-			
-			@if (!$geo->isLocalhost())
-			<script type="text/javascript">
-				(function(d, sc, u) {
-				  var s = d.createElement(sc), p = d.getElementsByTagName(sc)[0];
-				  s.type = 'text/javascript';
-				  s.async = true;
-				  s.src = u + '?v=' + (+new Date());
-				  p.parentNode.insertBefore(s,p);
-				  })(document, 'script', '//aff.bstatic.com/static/affiliate_base/js/flexiproduct.js');
-			</script>
-			@endif
-			
+			<!-- booking affiliate code starts here -->
+			<a href="https://www.jdoqocy.com/click-101854777-17370149" target="_blank">
+			<img style="" src="/img/banners/banner-affiliates-booking.png" width="300" alt="" border="0"/></a>
+			<!-- end of booking affiliate code -->
 		</div>
 
 		<!-- GYG LINK -->
