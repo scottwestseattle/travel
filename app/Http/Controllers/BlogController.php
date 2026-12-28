@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Auth;
+use App\DateTimeEx;
 use App\Entry;
 use App\Photo;
 use App\Event;
@@ -141,10 +142,17 @@ class BlogController extends Controller
 				->get();
 				
 			$places = array(); 
+			$placeDates = array();
+			$place = null;
+			$exists = false;
+			$key = null;
 			foreach($records as $entry)
 			{		
-				if (isset($entry->location))
+				if (isset($entry->location) && !empty($entry->location))
 				{
+					//
+					// count the days in each location
+					//
 					$p = $entry->location;
 					if (array_key_exists($p, $places))
 					{
@@ -156,9 +164,43 @@ class BlogController extends Controller
 						// add the place
 						$places[$p] = 1;
 					}
+					
+					//
+					// put together the date ranges for each location
+					//
+					$dt = strtotime($entry->display_date);
+					$d = date("M d, Y", $dt);
+					if ($place != $p) // starting new place in the sequences but may already exist in the array
+					{
+						$place = $p;
+						$key = $place . $d; // have to include the date so we don't overwrite previous trip date ranges
+						$placeDates[$key]['place'] = $place;
+						$placeDates[$key]['startDate'] = $dt;
+						$placeDates[$key]['endDate'] = $dt;
+						$placeDates[$key]['days'] = 1;
+					}
+					else
+					{
+						// update the start date
+						$placeDates[$key]['startDate'] = $dt;
+						$placeDates[$key]['days']++;
+					}
+					
+					$dates = DateTimeEx::formatDateRange($placeDates[$key]['startDate'], $placeDates[$key]['endDate']);
+					
+					$days = ($placeDates[$key]['days'] > 1) ? 'days' : 'day';
+				
+					$placeDates[$key]['display'] = $place 
+						. ' (' 
+						. $dates
+						. ', '
+						. $placeDates[$key]['days'] 
+						. ' ' . $days
+						. ')'
+						;	
 				}
 			}
-			//dump($places);
+			//dd($placeDates);
 				
 			// get the blog photos
 			$photos = Photo::select()
@@ -175,6 +217,7 @@ class BlogController extends Controller
 				'all' => $all,
 				'page_title' => 'Blog - ' . $record->title,
 				'places' => $places,
+				'placeDates' => $placeDates,
 			]));				
 		}
 		catch (\Exception $e) 

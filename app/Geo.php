@@ -6,6 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 use DB;
 use App\Tools;
 
+/* 
+	try this db; it's already downloaded and the link is bookmarked
+	
+	https://github.com/iplocate/ip-address-databases/blob/main/ip-to-country/ip-to-country.csv.zip
+*/
 class Geo extends Base
 {
 	// if geo info was found and loaded

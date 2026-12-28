@@ -156,7 +156,7 @@ class CommentController extends Controller
 					, $record->comment);
 
 				// send spammers away
-				return redirect('https://www.booking.com/index.html?aid=1535308');
+				return redirect(AFFLINK_BOOKING);
 			}
 			
 			$record->visitor_id = isset($visitor) ? $visitor->id : null;
@@ -190,7 +190,7 @@ class CommentController extends Controller
 			$request->session()->flash('message.content', 'Error Saving Comment - Please try again');
 
 			// if a spammer entered a long comment, just send them to booking
-			return redirect('https://www.booking.com/index.html?aid=1535308');
+			return redirect(AFFLINK_BOOKING);
 		}	
 			
 		$redirect = $this->getReferer($request, '/' . PREFIX . '/');

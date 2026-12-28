@@ -35,6 +35,9 @@ define('ERROR_REDIRECT_PAGE', '/error');
 
 define('BODY_PLACEHODER', '[[body]]'); // tag that gets replaced with the body of the template
 
+// Affiliate Links
+define('AFFLINK_BOOKING', 'https://www.dpbolvw.net/click-101854777-17370156');
+
 // photos
 define('TOUR_PHOTOS_PATH', '/public/img/tours/');
 define('SLIDER_PHOTOS_PATH', '/public/img/sliders/');
@@ -410,83 +413,87 @@ class Controller extends BaseController
 
 	protected function saveVisitor($model, $page, $record_id = null)
 	{
+		$visitor = null;
 		$debug = false;
 		
-		if ($debug)
+		if (false) // not used anymore because it's just a bunch of spiders
 		{
-			// don't ignore any users
-		}
-		else
-		{
-			//
-			// ignore these
-			//
-			$spy = session('spy', null);
-			if (isset($spy))
-				return; // spy mode, don't count views
+			if ($debug)
+			{
+				// don't ignore any users
+			}
+			else
+			{
+				//
+				// ignore these
+				//
+				$spy = session('spy', null);
+				if (isset($spy))
+					return; // spy mode, don't count views
+						
+				if ($this->isAdmin())
+					return; // admin user, don't count views
+			}
+	
+			$geo = $this->geo();
+			$ip = $geo->ip();
+			
+			$testing = (isset($_COOKIE['testing']) && $_COOKIE['testing']);
+			if ($testing)
+			{
+				return; // page test running, don't save visitors
+				$host = "testing";
+				$userAgent = "testing";
+				$referrer = "testing";
+			}
+			else
+			{
+				$host = $this->trunc($geo->host(), VISITOR_MAX_LENGTH);
+				$userAgent = $this->trunc($geo->userAgent(), VISITOR_MAX_LENGTH);
+				$referrer = $this->trunc($geo->referrer(), VISITOR_MAX_LENGTH);
+			}
+			
+			$visitorId = null;
+	
+			//dump('save visitor: ' . $ip);
+			
+			$visitor = new Visitor();
 					
-			if ($this->isAdmin())
-				return; // admin user, don't count views
+			$visitor->ip_address = $ip;
+			$visitor->visit_count++;			
+			$visitor->site_id = SITE_ID;
+			$visitor->host_name = $host;
+			$visitor->user_agent = $userAgent;
+			//$visitor->user_agent = "host=" . $host . ', refer=' . $referrer . ', user=' . $userAgent;
+			$visitor->referrer = $referrer;
+			
+			// new fields
+			$visitor->model = $model;
+			$visitor->page = $page;
+			$visitor->record_id = $record_id;
+			//no domain_name: $visitor->domain_name = $this->domainName;
+	
+			// save the url so we can link to the page visited from the visitor record
+			if ($model == 'photos')
+				$visitor->page_url = '/photos/permalink';
+			else
+				$visitor->page_url = '/entries/show';
+			
+			if ($geo->isValid())
+			{			
+				$visitor->country = Tools::trunc($geo->country(), 30, false);
+				$visitor->countryCode = $geo->countryCode();
+				$visitor->city = Tools::trunc($geo->city(), 30, false);
+			}
+			
+			//dump($geo);
+			
+			$visitor->robot_flag = $visitor->isRobot() || !$geo->isValid();
+			
+			//dump($visitor);
+	
+			$visitor->save();
 		}
-
-		$geo = $this->geo();
-		$ip = $geo->ip();
-		
-		$testing = (isset($_COOKIE['testing']) && $_COOKIE['testing']);
-		if ($testing)
-		{
-			return; // page test running, don't save visitors
-			$host = "testing";
-			$userAgent = "testing";
-			$referrer = "testing";
-		}
-		else
-		{
-			$host = $this->trunc($geo->host(), VISITOR_MAX_LENGTH);
-			$userAgent = $this->trunc($geo->userAgent(), VISITOR_MAX_LENGTH);
-			$referrer = $this->trunc($geo->referrer(), VISITOR_MAX_LENGTH);
-		}
-		
-		$visitorId = null;
-
-		//dump('save visitor: ' . $ip);
-		
-		$visitor = new Visitor();
-				
-		$visitor->ip_address = $ip;
-		$visitor->visit_count++;			
-		$visitor->site_id = SITE_ID;
-		$visitor->host_name = $host;
-		$visitor->user_agent = $userAgent;
-		//$visitor->user_agent = "host=" . $host . ', refer=' . $referrer . ', user=' . $userAgent;
-		$visitor->referrer = $referrer;
-		
-		// new fields
-		$visitor->model = $model;
-		$visitor->page = $page;
-		$visitor->record_id = $record_id;
-		//no domain_name: $visitor->domain_name = $this->domainName;
-
-		// save the url so we can link to the page visited from the visitor record
-		if ($model == 'photos')
-			$visitor->page_url = '/photos/permalink';
-		else
-			$visitor->page_url = '/entries/show';
-		
-		if ($geo->isValid())
-		{			
-            $visitor->country = Tools::trunc($geo->country(), 30, false);
-            $visitor->countryCode = $geo->countryCode();
-            $visitor->city = Tools::trunc($geo->city(), 30, false);
-        }
-        
-		//dump($geo);
-		
-        $visitor->robot_flag = $visitor->isRobot() || !$geo->isValid();
-		
-		//dump($visitor);
-
-		$visitor->save();
 
 		return $visitor;
 	}	

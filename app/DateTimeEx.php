@@ -360,4 +360,63 @@ class DateTimeEx
 
 		return !$rc;
 	}
+	
+	static public function formatDateRange($startDate, $endDate = null)
+	{
+		$dates = '';
+		if (isset($startDate))
+		{
+			$dates = '';
+			$startMonth = date('M', $startDate);
+			$startDay = date('d', $startDate);
+			$startYear = date('Y', $startDate);
+			$currYear = ($startYear == date('Y'));
+			if (isset($endDate) && $startDate != $endDate)
+			{
+				//
+				// more than one day
+				//
+				$endMonth = date('M', $endDate);
+				$endDay = date('d', $endDate);
+				$endYear = date('Y', $endDate);
+				
+				if ($startYear == $endYear) // same year
+				{
+					if ($startMonth == $endMonth)
+					{
+						// same month, use format: Apr 10-12, 2025
+						$dates = $startMonth . ' ' . $startDay . '-' . $endDay;
+					}
+					else
+					{
+						// different month, use format: Mar 30 - Apr 8, 2025
+						$dates = $startMonth . ' ' . $startDay . '-' . $endMonth . ' ' . $endDay;						
+					}
+					
+					if ($currYear) // only show year, if it's not the current year
+					{
+						$dates .= ', ' . $startYear;
+					}
+				}
+				else // different years, show full dates
+				{
+					$dates = date("M d, Y", $startDate) . '-' . date("M d, Y", $endDate);
+				}
+			}
+			else
+			{
+				//
+				// single date
+				//
+				$dates = $startMonth . ' ' . $startDay;
+				
+				if ($currYear) // if not current year, show the year
+				{
+					$dates .= ', ' . $startYear;
+				}
+			}	
+		}
+
+		return $dates;
+	}
 }

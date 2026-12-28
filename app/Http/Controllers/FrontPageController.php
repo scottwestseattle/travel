@@ -60,6 +60,7 @@ class FrontPageController extends Controller
 		//
 		// example: template="gallery"; fpColors="minty, mintyDark, minty"; fpGalleryPhotos="20"; quotes=""; quoteCookieMinutes="10";
 		$fpGalleryPhotos = Tools::getOptionInt($site->parameters, 'fpGalleryPhotos', 10);
+		$fpSliderPhotos = Tools::getOptionInt($site->parameters, 'fpSliderPhotos', 10);
 		$template = Tools::getOption($site->parameters, 'template');
 		$showFullGallery = ($template == "gallery");
 		$colorMain = 'powerBlue';
@@ -107,7 +108,7 @@ class FrontPageController extends Controller
 		// get the sliders
 		//
 		$newWay = false;
-		$sliderCount = 10; // number of sliders to loop through
+		$sliderCount = $fpSliderPhotos; // number of sliders to loop through
 		$sliders_h = FrontPageController::getSlidersRandom(PHOTO_TYPE_SLIDER_HORIZONTAL_ONLY, $sliderCount, $firstslider);
 		$sliders_v = FrontPageController::getSlidersRandom(PHOTO_TYPE_SLIDER_VERTICAL_ONLY, $sliderCount, $firstslider);
 		$sliderPath = '/img/sliders/';
@@ -461,12 +462,17 @@ if (false) {
 		//
 		// get today's visitors
 		//
-		$visitors = self::removeRobots(Visitor::getVisitors());
+		$visitors = null;
 		$visitorsTotal = 0;
-		foreach($visitors as $record)
+		if (false) // not used anymore because it's just a bunch of spiders
 		{
-			$visitorsTotal += $record['count'];
-		}	
+			$visitors = self::removeRobots(Visitor::getVisitors());
+			$visitorsTotal = 0;
+			foreach($visitors as $record)
+			{
+				$visitorsTotal += $record['count'];
+			}	
+		}
 					
 		//
 		// get accounts that need to be reconciled
@@ -557,7 +563,7 @@ if (false) {
 			Event::logWarning(LOG_MODEL, LOG_ACTION_REGISTER, 'user entered register url (' . $this->geo()->ip() . ')');
 		}
 
-    	return redirect('https://www.booking.com/index.html?aid=1535308');
+    	return redirect(AFFLINK_BOOKING);
 	}
 		
     /**
@@ -861,10 +867,13 @@ priceTaxes=$59.50
 	{
 		// get the standard country names to display and sort by from settings record
 		$standardCountryNames = Entry::getSetting('settings-standard-country-names');
+		
+		// get countries from photos
 		$locations = Photo::getLocationsFromPhotos($standardCountryNames);
 		$countriesByYear = $locations['countriesByYear'];
 		$locations = $locations['countries'];
 	
+		// get countries from entry records
 		$locations2 = Entry::getLocationsFromEntries($standardCountryNames);		
 		foreach($locations2 as $record)
 		{			
@@ -876,7 +885,7 @@ priceTaxes=$59.50
 			}
 		}
 		
-		// Get additional country names from settings record
+		// Get additional countries from settings record
 		$locations3 = Entry::getLocationsFromSettings($standardCountryNames);
 		foreach($locations3 as $record)
 		{			
@@ -889,7 +898,9 @@ priceTaxes=$59.50
 			}
 		}
 		
+		//dd($countriesByYear);
 		//dd($locations);
+		
 		$countries = [];
 		foreach($locations as $key => $value)
 		{
@@ -1000,7 +1011,7 @@ priceTaxes=$59.50
 								//
 								$quote = Transaction::getQuote($symbol, $nickname);
 								
-								if ($isOpen)
+								if (false && $isOpen)
 								{
 									// exchange is open, use default cookie minutes
 								}
