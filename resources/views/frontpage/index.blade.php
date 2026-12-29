@@ -456,7 +456,7 @@ $sectionCount = 0;
 	<div class="text-center" style="margin-top:5px; background-color:#2b8ef7">
 	<!-- booking affiliate code starts here -->
 		<a href="https://www.kqzyfj.com/click-101854777-17370157" target="_blank">
-		<img style="width: 98%; max-width: 500px;" src="/img/banners/banner-fp-top.png" alt="" border="0"/></a>
+		<img style="width: 100%; max-width: 500px;" src="/img/banners/banner-fp-top.png" alt="" border="0"/></a>
 	<!-- end of booking affiliate code -->
 	</div>
 	
