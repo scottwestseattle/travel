@@ -261,7 +261,7 @@ class Transaction extends Base
 					if (   $record->type_flag == TRANSACTION_TYPE_BUY
 						|| $record->type_flag == TRANSACTION_TYPE_SELL)
 					{
-						$quote = self::getQuote($record->symbol);
+						$quote = self::getQuoteORIG($record->symbol);
 						$holdings[$symbol] = $quote;
 					}
 					else
@@ -878,11 +878,59 @@ ORDER BY trx.transaction_date DESC, trx.id DESC
 		return $array;
 	}
 
-    static public function getQuote($symbol, $nickname = null)
+
+	static public function getQuote($symbol, $nickname = null) 
+	{
+		// get the quote
+		$price = self::getStockQuote($symbol);
+		
+		$price = isset($price) ? $price : 0.0;
+
+		// change info not ready
+		$change = 0.0;
+		$percent = 0.0;
+		$changeArray['amount'] = number_format($change, 2);
+		$changeArray['percent'] = number_format($percent, 2);
+
+		// make the quote
+		$rc = self::makeQuote($symbol, $nickname, $price, $changeArray);
+
+		return ($rc);
+	}
+	
+	static private function getStockQuote(string $ticker): ?array 
+	{
+		$ticker = 'AMZN';
+		$isEtf = false; // Set to true if known ETF ticker
+		$endpoint = $isEtf ? '/api/etfs/' : '/api/stocks/';
+		$url = 'https://stockprices.dev' . $endpoint . strtoupper(trim($ticker));
+	
+		$context = stream_context_create([
+			'http' => [
+				'method' => 'GET',
+				'header' => "User-Agent: PHP\r\n",
+				'timeout' => 10
+			]
+		]);
+	
+		$response = @file_get_contents($url, false, $context);
+	
+		if ($response === false) {
+			//dd('get contents failed');
+			return null;
+		}
+	
+		$data = json_decode($response, true);
+		
+		return is_array($data) ? $data : null;
+	}
+
+    
+    static public function getQuoteORIG($symbol, $nickname = null)
     {  	
 		$quote = null;
 		// stock prices
-		$url = "https://finance.yahoo.com/quote/$symbol/history";
+		//$url = "https://finance.yahoo.com/quote/$symbol/history";
 		$url = "https://www.google.com/finance/quote/$symbol";
 
 		//todo: option prices - not implemented yet; no way to specify the expiration date
@@ -903,7 +951,11 @@ ORDER BY trx.transaction_date DESC, trx.id DESC
 		
 //$symbol = ">PYPL<";
 		$pos = strpos($page, ">" . $symbol . "<");
-		$text = substr($page, $pos, 250);
+		$pos = strpos($page, ">" . $symbol . "<", $pos);
+		$pos = strpos($page, ">" . $symbol . "<", $pos);
+		$pos = strpos($page, ">" . $symbol . "<", $pos);
+//dump('pos: ' . $pos);
+		$text = substr($page, $pos, 999);
 //dump($text);
 		$pos = strpos($text, ">$");
 		$text = substr($text, $pos, 20);
@@ -919,6 +971,8 @@ ORDER BY trx.transaction_date DESC, trx.id DESC
 		$trimLeft = '>';
 		$trimRight = '<';
 		preg_match_all('/' . '>' . '[0-9,.\$\+\-\%\(\) ]+' . '<' . '/', $text, $matches); 
+//dump($text);
+//dd($matches);		
 
 		$results = isset($matches[0][0]);
 		$quote = [];
@@ -927,7 +981,6 @@ ORDER BY trx.transaction_date DESC, trx.id DESC
 		{
 			$quote['regularMarketPrice'] = trim(trim($matches[0][0], $trimLeft), $trimRight);
 			$quote['regularMarketPrice'] = preg_replace("/[^0-9\.\-]/", "", $quote['regularMarketPrice']);
-			
 			if (isset($matches[0][1]))
 				$quote['regularMarketChangeAmount'] = trim(trim($matches[0][1], $trimLeft), $trimRight);
 //dd($quote);			
@@ -987,4 +1040,6 @@ ORDER BY trx.transaction_date DESC, trx.id DESC
 		
 		return $rc;
 	}
+	
+	
 }
