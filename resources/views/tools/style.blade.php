@@ -13,7 +13,7 @@
 		<!-- the button -->
 		<div style="text-align:right; position: absolute; top: 0; right: 0;">
 			<a style="margin: 5px 5px 0 0; vertical-align: top; background-color:#0f367c; color:white;" class="btn btn-info" 
-				href="https://www.booking.com/index.html?aid=1535308" target="_blank" role="button">
+				href="{{AFFLINK_BOOKING}}" target="_blank" role="button">
 				<div style="font-size:11px">@LANG('ads.Explore the world with')</div>
 				<div style="font-size:18px">Button<span style="color:#449edd">@LANG('ads..com')</span></div>
 			</a> 
@@ -31,7 +31,7 @@
 
 		<div style="text-align: right;">
 		<a style="margin: 5px 20px 0 0; vertical-align: top; background-color:#0f367c; color:white;" class="btn btn-info" 
-			href="https://www.booking.com/index.html?aid=1535308" target="_blank" role="button">
+			href="{{AFFLINK_BOOKING}}" target="_blank" role="button">
 			<div style="font-size:13px">Explore the world with</div>
 			<div style="font-size:22px">Booking<span style="color:#449edd">.com</span></div>			
 		</a> 

@@ -30,7 +30,7 @@
 								@else
 								<tr><td style="font-size:1.3em;"><a style="color:default;" href="/entries/{{$record->permalink}}">{{$record->title}}</a></td></tr>
 								@endif
-								@if (isset($record->display_date))
+								@if (false && isset($record->display_date))
 								<tr><td>{{$record->display_date}}</td></tr>
 								@endif
 								@if (isset($record->location))

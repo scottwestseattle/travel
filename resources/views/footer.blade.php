@@ -31,7 +31,7 @@
 							@if (true || (isset($showBooking) && $showBooking))								
 								@if (defined('AFFLINK_BOOKING'))
 								<a href="{{AFFLINK_BOOKING}}" target="_blank" >
-									<img src="/img/Booking-Link-200x200.png" />
+									<img style="width: 98%; max-width:200px" src="/img/banners/banner-footer-booking.png" />
 								</a>
 								@endif
 							@endif
@@ -121,6 +121,12 @@
 						</div>
 						<div class="text-center">
 							<a href="https://info.flagcounter.com/ASyl" target="_blank"><img style="width:100px;" src="https://s01.flagcounter.com/mini/ASyl/bg_252525/txt_FFFFFF/border_252525/flags_0/" alt="Flag Counter" border="0"></a>			
+						</div>
+						<div class="text-center">
+							<img style="width:175px;" src="/img/theme1/logo-scottmundo.com.png" />
+						</div>
+						<div class="text-center">
+							<span>ScottMundo.com</span>
 						</div>
 					</div>
 	</div>

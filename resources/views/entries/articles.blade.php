@@ -37,7 +37,7 @@
 									@endif
 								@endif
 																
-								@if (isset($record->display_date))
+								@if (false && isset($record->display_date))
 									<div style="margin-top:5px;">{{App\Tools::translateDate($record->display_date)}}</div>
 								@endif	
 

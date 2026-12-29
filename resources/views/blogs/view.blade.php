@@ -1,5 +1,4 @@
 @extends('layouts.app')
-
 @section('content')
 
 <?php 
@@ -144,18 +143,28 @@ else
 
 	@endif
 	
+	<!---------------------------------->
+	<!-- The Places list              -->
+	<!---------------------------------->
 	
-	@if (isset($places))
+	@if (isset($places) && count($places) > 0)
+		
 	<div style="margin:20px 0">
 		
 		<h3>
-			<span class="middle" style="margin: 0 10px 0 0;">{{ucfirst(trans_choice('ui.place', 2))}} ({{ count($places) }})</span>
-			<span class="ml-2" style="font-size:.6em;"><a id="show" href="" onclick="event.preventDefault(); $('.places').toggle();">@LANG('ui.ShowHideAll')</a></span>
-			@if (false)
-			<span class="ml-2" style="font-size:.6em;"><a id="hide" href="" onclick="event.preventDefault(); $('.places').hide();">@LANG('ui.Hide')</a></span>
-			@endif
+			<span class="middle" style="margin: 0 10px 0 0;">Places</span>
 		</h3>
+
+		<div style="">
+			@foreach($placeDates as $key => $place)
+				<p>{{$place['display']}}</p>
+			@endforeach
+		</div>
 		
+		<h3>
+			<span class="middle" style="margin: 0 10px 0 0;">Places by Total Days ({{ count($places) }})</span>
+			<span class="ml-2" style="font-size:.6em;"><a id="show" href="" onclick="event.preventDefault(); $('.places').toggle();">@LANG('ui.ShowHideAll')</a></span>		
+		</h3>
 		<div style="">
 			@foreach($places as $place => $days)
 				@php
@@ -190,30 +199,36 @@ else
 				@if ((Auth::user() && Auth::user()->user_type >= 1000) || ($record->published_flag == 1 && $record->approved_flag == 1))
 				<tr style="display:{{($count++ < 10 || isset($all)) ? 'default' : 'none'}};">
 					<td>
-						@if (isset($record->location))
-							<a href="{{ route('entry.permalink', [$record->permalink]) }}" style="font-size:1.2em; color:Black">{{$record->title}}</a>
-							@if (Auth::user() && (Auth::user()->user_type >= 1000 || Auth::user()->id === $record->user_id))			
-								@if ($record->published_flag == 0 || $record->approved_flag == 0)
-									<a style="font-size:1.2em; color: red; margin-left:5px;" href="/entries/publish/{{$record->id}}">
-										<span class="glyphCustom glyphicon glyphicon-flash"></span>
-									</a>
-								@endif
-	
-								<a style="font-size:1em; margin-left:5px;" href="/entries/edit/{{$record->id}}">
-									<span class="glyphCustom glyphicon glyphicon-edit"></span>
+						<a href="{{ route('entry.permalink', [$record->permalink]) }}" style="font-size:1.2em; color:Black">{{$record->title}}</a>
+		
+						@if (Auth::user() && (Auth::user()->user_type >= 1000 || Auth::user()->id === $record->user_id))			
+							@if ($record->published_flag == 0 || $record->approved_flag == 0)
+								<a style="font-size:1.2em; color: red; margin-left:5px;" href="/entries/publish/{{$record->id}}">
+									<span class="glyphCustom glyphicon glyphicon-flash"></span>
 								</a>
-															
-								@if (!isset($record->permalink) || strlen($record->permalink) === 0)
-									<div><a href="/entries/edit/{{$record->id}}"><button type="button" class="btn btn-danger btn-alert">No Permalink</button></a></div>
-								@endif
 							@endif
-							<div><a href="{{ route('entry.permalink', [$record->permalink]) }}" style="font-size:1em; color:Black">{{$record->location}}</a></div>
-						@elseif (isset($record->description_short))
-							<a href="{{ route('entry.permalink', [$record->permalink]) }}" style="font-size:1.2em; color:Black">{{$record->description_short}} <span style="font-size:.7em;">({{$record->display_date}})</span></a>
-						@else
-							<a href="{{ route('entry.permalink', [$record->permalink]) }}">{{$record->title}} ({{$record->display_date}})</a>
+
+							<a style="font-size:1em; margin-left:5px;" href="/entries/edit/{{$record->id}}">
+								<span class="glyphCustom glyphicon glyphicon-edit"></span>
+							</a>
+														
+							@if (!isset($record->permalink) || strlen($record->permalink) === 0)
+								<div><a href="/entries/edit/{{$record->id}}"><button type="button" class="btn btn-danger btn-alert">No Permalink</button></a></div>
+							@endif
 						@endif
-							
+		
+						@if (isset($record->location))
+							<div>
+								<a href="{{ route('entry.permalink', [$record->permalink]) }}" style="font-size:1em; color:Black">{{$record->location}}
+									@if (isset($record->description_short))
+										<span>&nbsp;&nbsp;({{$record->description_short}})</span>
+									@endif								
+								</a>
+							</div>
+
+						@endif
+
+		
 						<?php if (intval($record->view_count) > 0) : ?>
 							<span style="color:#8CB7DD; margin-left: 5px; font-size:.9em;" class="glyphCustom glyphicon glyphicon-copy"><span style="font-family:verdana; margin-left: 2px;" >{{ $record->view_count }}</span></span>
 						<?php endif; ?>
