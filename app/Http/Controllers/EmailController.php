@@ -34,7 +34,7 @@ class EmailController extends Controller
 			// ????
 			'1712' => 14, // what is this card?
 		];
-			
+
 		$accountId = false;
 
 		if (array_key_exists($account, $accounts))
@@ -44,6 +44,7 @@ class EmailController extends Controller
 		else
 		{
 			dump('account not found: ' . $account);
+			//dd($account); 
 		}
 			
 		return $accountId;
@@ -162,10 +163,10 @@ class EmailController extends Controller
 					{
 						$add = true;
 					}
-					else if ($this->checkChase($mbox, $count, $val, $date, $amount, $desc, $accountId, $debug))
-					{
-						$add = true;
-					}
+					//sbw else if ($this->checkChase($mbox, $count, $val, $date, $amount, $desc, $accountId, $debug))
+					//{
+					//	$add = true;
+					//}
 					else if ($this->checkPacific($mbox, $count, $val, $date, $amount, $desc, $accountId, $debug))
 					{
 						$add = true;
@@ -177,7 +178,14 @@ class EmailController extends Controller
 					else
 					{
 					}
-									
+						
+					/////////////////////////////////////////////////////////////////////////
+					//
+					// process the email by adding a transaction and then deleting the email
+					//
+					/////////////////////////////////////////////////////////////////////////
+					$delete = !$debug; // don't delete during debug
+					//$delete = false; // force no delete during testing
 					if ($add)
 					{
 						if ($debug)
@@ -219,8 +227,10 @@ class EmailController extends Controller
 							}
 							else
 							{
-								// delete the email	
-								if (!$debug)
+								//
+								// transaction added so delete the email	
+								//
+								if ($delete)
 								{
 									imap_delete($mbox, $count);
 									//break; // delete one at a time, for bug fix testing
@@ -230,8 +240,10 @@ class EmailController extends Controller
 					}
 					else
 					{
-						// delete all other emails since they've already been forwarded
-						if (!$debug)
+						//
+						// not a transaction email so delete it
+						//
+						if ($delete)
 							imap_delete($mbox, $count);
 					}
 				}
@@ -355,6 +367,8 @@ class EmailController extends Controller
 	
 	private function checkCapital($mbox, $count, $val, &$date, &$amount, &$desc, &$accountId, $debug)
 	{
+		$sample = null;
+		
 		// override $debug in check(), not here 
 		if ($debug)
 		{
@@ -396,7 +410,7 @@ class EmailController extends Controller
 			$body_raw = preg_replace("/[^A-Za-z0-9\/\.\'\, ]/", '', $body_raw); // remove all of the trash
 			
 			$sample = "A purchase was charged to your account. RE: Account ending in 6789 As requested, we're notifying you that on 9/29/2020, at USA*CANTEEN VENDING, a pending authorization or purchase in the amount of $1.00 was placed or charged on your Capital One VISA SIGNATURE account.";
-			$pos = strpos($body_raw, substr($sample, 0, 30));
+			$pos = strpos($body_raw, substr($sample, 0, 25));
 			//echo 'pos=' . $pos . '<br/>';
 			if ($pos === false)
 			{
@@ -445,7 +459,30 @@ class EmailController extends Controller
 
 				if ($date == NULL)
 				{
-					die("Date conversion 2 failed, from text: " . $date2);
+					// date may look like: SEP. 30, 2016
+					$date_raw = $this->parseTag($body_raw, 'notifying you that on ', 21, -1); 
+					
+					if ($debug)
+						dump('date_raw format 2: ' . $date_raw);
+					
+					$date2 = str_replace(',', '', $date_raw);
+					$pieces = explode(' ', $date2);
+					if (count($pieces) > 2)
+					{
+						// trim() the period after the three letter month: Apr. 23, 2026
+						$date2 = trim($pieces[0], '.') . ' ' . $pieces[1] . ' ' . $pieces[2];
+						$date_raw = $pieces[0] . ' ' . $pieces[1] . ', ' . $pieces[2]; // don't trim it here because we have to find it again in the body
+					}
+	
+					if (strlen($date2) <= 11)	// 3 letter month: Jan, Feb, etc.
+						$date = DateTime::createFromFormat('M d Y', $date2);
+					else						// full month: January, Februrary, etc.
+						$date = DateTime::createFromFormat('F d Y', $date2);
+	
+					if ($date == NULL)
+					{
+						die("Date conversion 2 failed, from text: " . $date2);
+					}
 				}
 			}
 				
@@ -454,14 +491,16 @@ class EmailController extends Controller
 			//
 			$account = $this->parseTag($body_full, ' ending in', 20, -1); // says either Account ending in" or "Card ending in"
 			
-			//dump('Card ending in: ' . $account);		
+			//dump('body_full: ' . $body_full);
+			//dump('Card ending in: ' . $account);//
 
 			$matches = [];	
 			
 			// grab a four digit number from where the account number should be
 			preg_match('/\d{4}/', $account, $matches, PREG_OFFSET_CAPTURE);
-			//dump('Account Number: ' . $account);
+			//dump('Account Number: ' . $account);//
 
+	
 			$account = (count($matches) > 0) ? $matches[0][0] : '';
 			$accountId = $this->getAccountId($account);
 			if (!$accountId)
@@ -492,16 +531,12 @@ class EmailController extends Controller
 				echo 'amount=' . $amount . '<br/>';
 				echo 'desc=' . $desc . '<br/>'; 
 				echo 'accountId=' . $account . '<br/>'; 
-				//sbw die('*** Capital: end of debug ***');
+				die('*** Capital: end of debug ***');
 			}
 		}
 		else
 		{
-			if ($debug)
-			{
-				//echo 'val=' . $val;
-				//die('Invalid pos=' . $pos);
-			}
+			// this is normal, it's not an email that we were looking for by subject
 		}
 		
 		return $rc;
@@ -527,8 +562,12 @@ class EmailController extends Controller
 		//
 		// check the body for key text
 		//						
-		$subject = 'Your $';				// Email subject / to find the beginning
-		$pos = strpos($val, $subject);							
+		$subject = 'You made a $';				// Email subject / to find the beginning
+		$pos = strpos($val, $subject);	
+
+dump('finish debugging problem chase tranx');
+dd($pos);//sbw	
+				
 		if ($pos !== false && $pos == 44) 
 		{
 			$rc = true; // transaction found

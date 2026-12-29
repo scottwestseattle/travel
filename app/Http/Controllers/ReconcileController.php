@@ -177,9 +177,12 @@ class ReconcileController extends Controller
 		$record->balance			= floatval($request->balance);
 		
 		// see if calculated balance was overriden
-		$balance = floatval($request->balance_override);
-		if ($balance > 0.0)
-			$record->balance = $balance;
+		if (isset($request->balance_override))
+		{
+			$balance = floatval($request->balance_override);
+			if (is_numeric($balance))
+				$record->balance = $balance;
+		}
 		
 		$record->subtotal_label1 = isset($request->subtotal_label1) ? $request->subtotal_label1 : null;
 		$record->subtotal1 = isset($request->subtotal1) ? $request->subtotal1 : null;
