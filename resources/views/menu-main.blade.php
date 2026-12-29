@@ -173,9 +173,10 @@
 							<li><a href="/accounts/index">@lang('ui.Accounts')</a></li>
 							<li><a href="/reconciles">@lang('ui.Reconcile')</a></li>
 							<li><a href="/categories/indexadmin">@lang('ui.Categories')</a></li>
+							<li><a href="/subcategories/indexadmin">@lang('ui.Subcategories')</a></li>
+							<li><a href="/projects/indexadmin">@lang('ui.Projects')</a></li>
 							<li><a href="/email/check">@lang('ui.Email')</a></li>
 							<li><a href="/transactions/expenses">@lang('ui.Expenses')</a></li>
-							<li><a href="/subcategories/indexadmin">@lang('ui.Subcategories')</a></li>
 						</ul>
 					</li>
 					@endif

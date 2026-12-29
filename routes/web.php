@@ -295,6 +295,26 @@ Route::group(['prefix' => 'categories'], function () {
 	Route::post('/delete/{category}', 'CategoryController@delete')->middleware('auth');	
 });
 
+// Projects
+Route::group(['prefix' => 'projects'], function () {
+	
+	Route::get('/index', 'ProjectController@index');
+	Route::get('/indexadmin', 'ProjectController@indexadmin')->middleware('auth');
+	Route::get('/view/{project}', ['as' => 'account.view', 'uses' => 'ProjectController@view']);
+	
+	// add/create
+	Route::get('/add','ProjectController@add')->middleware('auth');
+	Route::post('/create','ProjectController@create')->middleware('auth');
+
+	// edit/update
+	Route::get('/edit/{project}','ProjectController@edit')->middleware('auth');
+	Route::post('/update/{project}','ProjectController@update')->middleware('auth');
+
+	// delete / confirm delete
+	Route::get('/confirmdelete/{project}', 'ProjectController@confirmdelete')->middleware('auth');
+	Route::post('/delete/{project}', 'ProjectController@delete')->middleware('auth');	
+});
+
 // Transactions
 Route::group(['prefix' => 'transactions'], function () {
 
@@ -318,7 +338,7 @@ Route::group(['prefix' => 'transactions'], function () {
 	Route::post('/trades','TransactionController@trades')->middleware('auth');
 	Route::get('/profit-loss/{clearFilter?}', 'TransactionController@profit')->middleware('auth');
 	Route::post('/profit-loss','TransactionController@profit')->middleware('auth');
-	Route::get('/positions', 'TransactionController@positions')->middleware('auth');
+	Route::get('/positions/{symbol?}', 'TransactionController@positions')->middleware('auth')->name('transactions.positions');
 	Route::post('/positions','TransactionController@positions')->middleware('auth');
 	
 	// balances
