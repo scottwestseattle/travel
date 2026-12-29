@@ -476,7 +476,7 @@ $LAB
                                                         </span>
                                                         <span style="font-size: 16px; line-height: .5; color: ">&nbsp; | &nbsp;</span>
                                                     <span style="color: ">
-                                                            Itinerary # 7351774025176
+                                                            E-ticket #: 006-7113270577
                                                     </span>
                                                 </td>
                                             </tr>
@@ -662,7 +662,7 @@ Traveler Information            </td>
                         <td align=left  valign="top" width="33%" style="border-right: 1px dotted #CCCCCC; padding: 10px;">
 No frequent flyer details provided                        </td>
                             <td align=left  valign="top" width="33%" style="padding: 10px;">
-Ticket #                                    0067113270577<br>
+Ticket #                                    006-7113270577<br>
                             </td>
 
                     </tr>

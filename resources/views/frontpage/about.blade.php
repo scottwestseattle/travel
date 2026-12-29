@@ -14,58 +14,58 @@
 	<h1>@LANG('ui.About')</h1>
 
 	<div class="text-center">
-		<a target="_blank" href="https://www.booking.com/index.html?aid=1535308">
-			<img style="border: 1px solid black; width:100%; max-width:500px;" src="/img/banners/banner-booking-about.png" />
+		<a target="_blank" href="{{AFFLINK_BOOKING}}">
+			<img style="width:100%; max-width:500px;" src="/img/banners/banner-booking-about.png" />
 		</a>
 	</div>
 
-	@if (Auth::check())
-	<h3>@LANG('content.Most Recent Visitors')</h3>
-	<div>
+	@if (false && Auth::check())
+		<h3>@LANG('content.Most Recent Visitors')</h3>
+		<div>
+				
+			<div class="text-center flag-box gray" style="">
+				<div class="flag-box-title">@LANG('content.Last Visitor Country')</div>
+				<p><img height="70" src="/img/flags/{{$visitorCountryInfo['lastCountryCode']}}.png" /></p>
+				<div class="flag-box-footer">@LANG('geo.' . $visitorCountryInfo['lastCountry'])</div>
+			</div>	
+	
+			<div class="text-center flag-box gray" style="">
+				<div class="flag-box-title">@LANG('content.Newest Visitor Country')</div>
+				<p><a href="/visitors/countries"><img height="70" src="/img/flags/{{$visitorCountryInfo['newestCountryCode']}}.png" /></a></p>
+				<div class="flag-box-footer">@LANG('geo.' . $visitorCountryInfo['newestCountry'])</div>
+			</div>
+	
+			<div style="clear: both;"></div>
+	
+			@if (intval($visitorCountryInfo['totalCountriesToday']) == 1)
+				<p>{{$visitorCountryInfo['totalCountriesToday']}} @LANG('content.country has visited this site today')</p>
+			@else
+				<p>{{$visitorCountryInfo['totalCountriesToday']}} @LANG('content.countries have visited this site today')</p>
+			@endif
+			<p>
+			@foreach($visitorCountryInfo['countriesToday'] as $country)
+				<div style="display:inline-block; min-width:45px;">
+					<img style="margin: 0 5px 5px 0;" height="30" src="/img/flags/{{strtolower($country->countryCode)}}.png" 
+						alt="@LANG('geo.' . $country->country)" 
+						title="@LANG('geo.' . $country->country)" />
+				</div>
+			@endforeach
+			</p>
 			
-		<div class="text-center flag-box gray" style="">
-			<div class="flag-box-title">@LANG('content.Last Visitor Country')</div>
-			<p><img height="70" src="/img/flags/{{$visitorCountryInfo['lastCountryCode']}}.png" /></p>
-			<div class="flag-box-footer">@LANG('geo.' . $visitorCountryInfo['lastCountry'])</div>
-		</div>	
-
-		<div class="text-center flag-box gray" style="">
-			<div class="flag-box-title">@LANG('content.Newest Visitor Country')</div>
-			<p><a href="/visitors/countries"><img height="70" src="/img/flags/{{$visitorCountryInfo['newestCountryCode']}}.png" /></a></p>
-			<div class="flag-box-footer">@LANG('geo.' . $visitorCountryInfo['newestCountry'])</div>
+			<p>{{$visitorCountryInfo['totalCountries']}} @LANG('content.total countries have visited this site')</p>
+			<p>
+			<?php $cnt = 0; ?>
+			@foreach($visitorCountryInfo['countries'] as $country)
+				<div style="display:inline-block; min-width:45px;">
+					<img style="margin: 0 5px 5px 0;" height="30" src="/img/flags/{{strtolower($country->countryCode)}}.png" 
+						alt="@LANG('geo.' . $country->country)" 
+						title="@LANG('geo.' . $country->country)" />
+				</div>
+				<?php $cnt++; if ($cnt >= 24) break; ?>
+			@endforeach
+			</p>
+			<a href="/visitors/countries">@LANG('content.show all')</a>
 		</div>
-
-		<div style="clear: both;"></div>
-
-		@if (intval($visitorCountryInfo['totalCountriesToday']) == 1)
-			<p>{{$visitorCountryInfo['totalCountriesToday']}} @LANG('content.country has visited this site today')</p>
-		@else
-			<p>{{$visitorCountryInfo['totalCountriesToday']}} @LANG('content.countries have visited this site today')</p>
-		@endif
-		<p>
-		@foreach($visitorCountryInfo['countriesToday'] as $country)
-			<div style="display:inline-block; min-width:45px;">
-				<img style="margin: 0 5px 5px 0;" height="30" src="/img/flags/{{strtolower($country->countryCode)}}.png" 
-					alt="@LANG('geo.' . $country->country)" 
-					title="@LANG('geo.' . $country->country)" />
-			</div>
-		@endforeach
-		</p>
-		
-		<p>{{$visitorCountryInfo['totalCountries']}} @LANG('content.total countries have visited this site')</p>
-		<p>
-		<?php $cnt = 0; ?>
-		@foreach($visitorCountryInfo['countries'] as $country)
-			<div style="display:inline-block; min-width:45px;">
-				<img style="margin: 0 5px 5px 0;" height="30" src="/img/flags/{{strtolower($country->countryCode)}}.png" 
-					alt="@LANG('geo.' . $country->country)" 
-					title="@LANG('geo.' . $country->country)" />
-			</div>
-			<?php $cnt++; if ($cnt >= 24) break; ?>
-		@endforeach
-		</p>
-		<a href="/visitors/countries">@LANG('content.show all')</a>
-	</div>
 	@endif
 	
 	<h3>@LANG('content.Content Stats')</h3>
@@ -142,9 +142,9 @@
 		<div class="text-center" style="margin-top:50px;">
 			<img style="max-width:500px; width:95%" src="{{$record->photo_path}}/{{$record->photo}}" title="{{$record->photo_path}}" />
 		</div>
-	@elseif (isset($image))
+	@elseif (false && isset($image))
 		<div class="text-center" style="margin-top:50px;">
-			<img style="max-width:500px; width:300px" src="{{$image}}" title="@LANG('content.About Page Image')" />
+			<img style="max-width:98%; height:300px" src="{{$image}}" title="@LANG('content.About Page Image')" />
 		</div>	
 	@endif
 		

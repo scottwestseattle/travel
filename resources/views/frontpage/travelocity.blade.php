@@ -15,10 +15,11 @@
             <tbody>
                                             
 <tr>
-  <td align="left" width="610" height="35"><img height="35" alt="Travelocity Confirmation Email" src="/img/ticket/eml_top_background.gif" width="610" border="0"></td>
+  <td align="left" width="610" height="35">
+  <img height="35" alt="Travelocity Confirmation Email" src="/img/ticket/eml_top_background.gif" width="660" border="0">
+  </td>
 </tr>
-
-                            <tr>
+<tr>
                 <td style="BORDER-RIGHT:#cbcbcb 1px solid;PADDING-RIGHT:14px;PADDING-LEFT:14px;PADDING-BOTTOM:0px;BORDER-LEFT:#cbcbcb 1px solid;PADDING-TOP:0px;BACKGROUND-COLOR:#ffffff;" valign="top" align="left" width="610">
                   <table cellspacing="0" cellpadding="0" width="580" border="0">
                     <tbody>
@@ -134,8 +135,7 @@
           </tr>
           <tr>
             <td style="padding: 15px 5px 0px; font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: rgb(51, 51, 51);">
-              1
-                                                Round-Trip Ticket                                            <table cellspacing="0" cellpadding="0" border="0" width="100%">
+              1 One-Way Ticket<table cellspacing="0" cellpadding="0" border="0" width="100%">
                 <tbody><tr>
                   <td colspan="2" style="font-size: 12px; padding-top: 10px; font-family: Arial, Helvetica, sans-serif; color: rgb(51, 51, 51);">
                     All flight times are local to each city.                  </td>           
@@ -177,14 +177,13 @@
                         <td style="font-size: 12px; padding-top: 10px; font-family: Arial, Helvetica, sans-serif; color: rgb(51, 51, 51);" width="30%" valign="top">
 						{{$record['outAirline1']}}, {{$record['outFlight1']}}<br>
                           Economy &nbsp; Class <br>
-                                                                                                                                  </td>
+						</td>
                       </tr>
                       <tr>
                         <td style="font-size: 12px; padding-top: 10px; font-family: Arial, Helvetica, sans-serif; color: rgb(51, 51, 51);" colspan="4">
                           Travel time: {{$record['outTimeDuration1']}}
-                                                                            </td>
-
-                                          </tbody>
+						</td>
+					</tbody>
                   </table>
                 </td>
               </tr>
@@ -211,7 +210,9 @@
 				</td>
 				<td style="font-size: 12px; padding-top: 10px; font-family: Arial, Helvetica, sans-serif; color: rgb(51, 51, 51);" width="30%" valign="top">
 					{{$record['outAirline2']}}, {{$record['outFlight2']}}<br>
-					{{$record['outOperatedBy2']}}<br>
+					@if (isset($record['outOperatedBy2']))
+						{{$record['outOperatedBy2']}}<br>
+					@endif
 					Economy &nbsp; Class <br>
 				</td>
 			</tr>
@@ -226,7 +227,8 @@
 				  
                 </td>
               </tr>
-                                                                    <tr>
+@if (isset($record['returnDate']))
+                    <tr>
                                                 <td style="padding: 15px 5px 0px; font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: rgb(51, 51, 51);">
 
                 </td>
@@ -322,6 +324,8 @@
 
                 </td>
               </tr>
+@endif                 
+                              
                               <tr>
                   <td style="padding: 15px 5px 0px; font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: rgb(51, 51, 51);">&nbsp;</td>
                 </tr>
@@ -411,7 +415,7 @@
                 </tr>
                 <tr>
 					<td style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: rgb(51, 51, 51);" colspan="3"><br>
-						We charged a total of {{$record['priceTotal']}} to your Visa® Card xxxx-xxxx-xxxx-5043.
+						We charged a total of {{$record['priceTotal']}} to your Visa® Card xxxx-xxxx-xxxx-4427.
                   </td>
                 </tr>
               </tbody>
@@ -790,7 +794,7 @@
               
               <tr>
                 <td valign="top" align="left" width="610" height="35">
-                  <img height="35" alt="Travelocity Confirmation Email" src="/img/ticket/eml_bottom_background.gif" width="650" border="0">
+                  <img height="35" alt="Travelocity Confirmation Email" src="/img/ticket/eml_bottom_background.gif" width="660" border="0">
                 </td>
               </tr>
               

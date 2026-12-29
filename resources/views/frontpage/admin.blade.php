@@ -54,8 +54,8 @@
 		</div>
 	</div>
 
+	<div style="clear:both;"></div>
 	@if (isset($stockQuotes['quotes']) && count($stockQuotes['quotes']) > 0)
-		<div style="clear:both;"></div>
 		<div class="" style="margin-bottom: 0px;" >
 			<h3>Quotes <span style="font-size:.7em">({{$stockQuotes['quoteMsg']}})</span></h3>
 
@@ -76,6 +76,11 @@
 			<div style="clear:both;"></div>
 			<div class="" style="font-size:.9em;"><a href="/transactions/positions">Show Positions</a></div>	
 		</div>
+	@else
+		<div style="">
+			<h3 style="margin-top: 15px;">Positions</h3>
+			<div style="font-size:1.2em; margin-left: 10px;"><a href="/transactions/positions">Show Positions</a></div>	
+		</div>	
 	@endif
 	
 	@if ($accountReconcileOverdue > 0)	
@@ -85,6 +90,7 @@
 		</div>
 	@endif
 
+	@if (false)
 	<div style="">
 		<h3 style="margin-top: 15px;">Visitors</h3>
 		<?php
@@ -98,7 +104,7 @@
 
 		<div class="drop-box text-center number-box orange">
 			<div>Unique</div>
-			<p style="{{$style}}">{{count($visitors)}}</p>
+			<p style="{{$style}}">{{count(isset($visitors) ? $visitors : [])}}</p>
 		</div>
 
 		<div class="drop-box text-center number-box green">
@@ -108,7 +114,7 @@
 				alt="{{$visitorCountryInfo['newestCountry']}}" /></a>
 		</div>
 	</div>
-
+	@endif
 
 	<div style="clear: both;"></div>
 
@@ -387,12 +393,12 @@
 	
 	<?php $bannerIndex = isset($bannerIndex) ? $bannerIndex : 11; ?>
 	<div class="text-center" style="padding: 25px 10px 0 10px; margin:20px 0;">
-	<a href="https://www.booking.com/index.html?aid=1535308" target="_blank" >
+	<a href="{{AFFLINK_BOOKING}}" target="_blank" >
 		<div style="margin:auto; border: solid 1px #0f367c; line-height:75px; height:75px; width:100%; max-width:500px; 
 			background-image:url('/img/banners/banner-booking-fp{{$bannerIndex}}.png');">
 			<div style="text-align: right;">
 				<a style="margin: 5px 5px 0 0; vertical-align: top; background-color:#0f367c; color:white;" class="btn btn-info" 
-					href="https://www.booking.com/index.html?aid=1535308" target="_blank" role="button">
+					href="{{AFFLINK_BOOKING}}" target="_blank" role="button">
 					<div style="font-size:11px">@LANG('ads.Explore the world with')</div>
 					<div style="font-size:18px">Booking<span style="color:#449edd">@LANG('ads..com')</span></div>
 				</a> 
