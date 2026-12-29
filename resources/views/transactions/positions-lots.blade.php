@@ -44,6 +44,14 @@
 		<div class="float-left">
 			@component('control-dropdown-menu', ['onchange' => "$('#form').submit();", 'field_name' => 'symbol', 'options' => $symbols, 'selected_option' => $filter['symbol'], 'empty' => 'All Symbols'])@endcomponent				
 		</div>
+		
+		@if ($single)
+		<div class="float-left">		
+			<a href='#' onclick="event.preventDefault(); document.getElementById('symbol').value = 0; $('#form').submit();";>
+				<span id="" class="glyphCustom glyphicon glyphicon-remove" style="font-size:1.3em; margin-left:5px;"></span>
+			</a>		
+		</div>
+		@endif
 	
 		{{ csrf_field() }}		
 	</form>	   

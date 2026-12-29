@@ -40,7 +40,7 @@
 		<div class="float-left">
 			@component('control-dropdown-menu', ['onchange' => "$('#form').submit();", 'field_name' => 'symbol', 'options' => $symbols, 'selected_option' => $filter['symbol'], 'empty' => 'All Symbols'])@endcomponent				
 		</div>
-	
+
 		{{ csrf_field() }}		
 	</form>	   
 
@@ -104,7 +104,7 @@
 					@endphp
 					<tr>
 						<td>						
-							<a href="https://finance.yahoo.com/quote/{{$symbol}}" target="_blank" class="btn btn-{{$btnSize}} btn-primary" style="font-weight:bold;">{{$symbol}}</a>
+							<a href="/transactions/positions/{{$symbol}}" class="btn btn-{{$btnSize}} btn-primary" style="font-weight:bold;">{{$symbol}}</a>
 							<div style="{{$fontSize10}}">
 								<div>{{$lots}} {{$lotsSuffix}}, {{$quote['shares']}} shrs</div>
 							</div>
