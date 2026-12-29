@@ -795,7 +795,23 @@ LEFT JOIN photos
 		// add last 2 or 4 chars
 		$final .= substr($s, 6, $length - 6);
 		
-		//echo $final;
+		//
+		// some systems don't allow 9 numbers, check...
+		//
+		// Count all digits in the string
+		
+		preg_match_all('/\d/', $final, $matches);
+    
+		// $matches[0] contains all digits found
+		if (count($matches[0]) >= 9)
+		{
+			// too many, replace three of them with small case letters
+			$final = preg_replace('/\d/', 's', $final, 1);
+			$final = preg_replace('/\d/', 'b', $final, 1);
+			$final = preg_replace('/\d/', 'w', $final, 1);
+		}
+		
+		///////////////////////////////////////
 		
 		return $final;
 	}
@@ -840,7 +856,7 @@ LEFT JOIN photos
     {
     	Event::logInfo(LOG_MODEL_TOOLS, LOG_ACTION_REGISTER, "user clicked on wp-admin or wp-admin.php");
 
-    	return redirect('https://www.booking.com?aid=1535306');
+    	return redirect(AFFLINK_BOOKING);
 	}
 	
 	public function importGeo()

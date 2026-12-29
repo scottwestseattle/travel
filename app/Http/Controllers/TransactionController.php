@@ -888,7 +888,7 @@ class TransactionController extends Controller
 		return $this->showTrades($request, $filter);
 	}
 
-    public function positions(Request $request)
+    public function positions(Request $request, $symbol = null)
     {
     	$filterSessionKey = 'positionsFilter';
 		
@@ -921,6 +921,7 @@ class TransactionController extends Controller
 		}
 				
 		$filter['view'] = 'positions';
+		$filter['symbol'] = isset($symbol) && ctype_alpha($symbol) ? $symbol : $filter['symbol'];
 		if (isset($filter['symbol']))
 		{
 			// if one symbol selected
