@@ -117,7 +117,7 @@ class CommentController extends Controller
 		// trim and check for illegal chars
 		$name = $this->trimNull($request->name, /* alphanum = */ true);
 		$comment = $this->trimNull($request->comment, /* alphanum = */ true);
-		
+	
 		//dump($name);
 		//dd($request);
 		try
@@ -143,6 +143,7 @@ class CommentController extends Controller
 
 		$record->name = $name;
 		$record->comment = $comment;
+		$record->approved_flag = $this->isAdmin() ? 1 : 0;
 
 		if (isset($record->name) && isset($record->comment))
 		{
