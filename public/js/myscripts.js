@@ -248,7 +248,8 @@ function changeDate(inc, fromYearId, fromMonthId, fromDayId, useCurrentDate = fa
 		if (useCurrentDate)
 		{
 			var today = new Date();
-			fromDay.value = today.getDate();		}
+			fromDay.value = today.getDate();
+		}
 		else
 		{
 			fromDay = null;

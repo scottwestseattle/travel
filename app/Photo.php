@@ -231,7 +231,7 @@ class Photo extends Base
 			AND type_flag in (0,1)
 			AND deleted_flag = 0
 			GROUP BY `parent_id`, YEAR(display_date), YEAR(created_at), location
-			ORDER BY parent_id
+			ORDER BY created_at DESC
 			;
 		';
 			
@@ -239,6 +239,7 @@ class Photo extends Base
 		try 
 		{		
 			$records = DB::select($q);
+			//dd($records);
 		}
 		catch(\Exception $e)
 		{
@@ -259,7 +260,6 @@ class Photo extends Base
 				$year = ($year >= 2010 ? $year : 1999); // put everything older than 2010 together in 1999
 				if ($country == 'Washington' || $country == 'United States')
 				{
-				
 					// don't show it as a country
 					//dump($record);
 				}
