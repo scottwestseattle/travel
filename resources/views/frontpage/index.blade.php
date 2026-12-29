@@ -453,13 +453,17 @@ $sectionCount = 0;
 
 @if (!$showFullGallery)
 
-	<div class="text-center" style="margin-top:5px; background-color:#2b8ef7">
-	<!-- booking affiliate code starts here -->
+	<div class="text-center" style="margin-top: 5px; background-color:#2b8ef7;">
+		<!-- booking affiliate code starts here -->
 		<a href="https://www.kqzyfj.com/click-101854777-17370157" target="_blank">
-		<img style="width: 100%; max-width: 500px;" src="/img/banners/banner-fp-top.png" alt="" border="0"/></a>
-	<!-- end of booking affiliate code -->
+			<img 
+				style="width: 100%; max-width:500px; border-left: 5px solid white; border-right: 5px solid white" 
+				src="/img/banners/banner-fp-top.png" alt="" 
+				border="0"
+			/>
+		</a>
+		<!-- end of booking affiliate code -->
 	</div>
-	
 	@if (false)
 	<div class="text-center main-font">
 		<h1 style="margin:0;padding: 25px 0 30px 0">

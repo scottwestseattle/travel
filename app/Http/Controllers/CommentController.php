@@ -9,6 +9,7 @@ use DB;
 use Auth;
 use App\Comment;
 use App\Tools;
+use DateTime;
 
 define('PREFIX', 'comments');
 define('LOG_MODEL', 'comments');
@@ -36,7 +37,7 @@ class CommentController extends Controller
 				->where('site_id', SITE_ID)
 				->where('deleted_flag', 0)
 				->where('approved_flag', 1)
-				->orderByRaw('id DESC')
+				->orderByRaw('created_at DESC')
 				->get();
 		}
 		catch (\Exception $e) 
@@ -64,7 +65,7 @@ class CommentController extends Controller
 			$records = Comment::select()
 				->where('site_id', SITE_ID)
 				->where('deleted_flag', 0)
-				->orderByRaw('approved_flag ASC, id DESC')
+				->orderByRaw('approved_flag ASC, created_at DESC')
 				->get();		
 		}
 		catch (\Exception $e) 
@@ -202,9 +203,13 @@ class CommentController extends Controller
     {
 		if (!$this->isAdmin())
              return redirect('/');
-			
+		
+		$dates = (isset($comment->created_at)) ? Controller::getDateControlSelectedDate($comment->created_at, /* format = */ 'Y-m-d H:i:s') : null;
+		
 		$vdata = $this->getViewData([
 			'record' => $comment,
+			'dates' => Controller::getDateControlDates(),
+			'filter' => $dates,
 		]);		
 		 
 		return view(PREFIX . '.edit', $vdata);
@@ -223,6 +228,9 @@ class CommentController extends Controller
 		$record->name = $this->copyDirty($record->name, $request->name, $isDirty, $changes);
 		$record->comment = $this->copyDirty($record->comment, $request->comment, $isDirty, $changes);
 		
+		$record->created_at	= Controller::getSelectedDate($request);
+		$isDirty = true; // forced update in case date changed
+
 		if (isset($record->name) && isset($record->comment))
 		{
 		}

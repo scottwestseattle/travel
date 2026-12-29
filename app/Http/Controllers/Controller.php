@@ -1774,9 +1774,9 @@ class Controller extends BaseController
 		return $dates;
 	}
 	
-    static protected function getDateControlSelectedDate($date)
+    static protected function getDateControlSelectedDate($date, $format = 'Y-m-d')
     {
-		$date = DateTime::createFromFormat('Y-m-d', $date);
+		$date = DateTime::createFromFormat($format, $date);
 		
 		$parts = [
 			'selected_day' => intval($date->format('d')),

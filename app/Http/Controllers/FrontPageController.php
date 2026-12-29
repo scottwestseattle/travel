@@ -126,7 +126,7 @@ class FrontPageController extends Controller
 		//
 		// get the articles
 		//
-		$articles = $this->getEntriesByType(ENTRY_TYPE_ARTICLE, true, 5, null, true /*, ORDERBY_VIEWS*/);
+		$articles = null; //$this->getEntriesByType(ENTRY_TYPE_ARTICLE, true, 5, null, true /*, ORDERBY_VIEWS*/);
 
 		//
 		// get the gallery
@@ -140,8 +140,8 @@ class FrontPageController extends Controller
 			->where('deleted_flag', 0)
 			->where('approved_flag', 1)
 			->where('parent_id', 0)
-			->orderByRaw('id DESC')
-			->limit(3)
+			->orderByRaw('created_at DESC')
+			->limit(5)
 			->get();
 		
 		$maxTextLength = 100;	

@@ -10,6 +10,8 @@
 
 	<form method="POST" action="/{{$prefix}}/update/{{$record->id}}">
 
+		@component('control-dropdown-date', ['div' => true, 'months' => $dates['months'], 'years' => $dates['years'], 'days' => $dates['days'], 'filter' => $filter])@endcomponent		
+
 		<label for="title" class="control-label">Name:</label>
 		<input type="text" name="name" class="form-control" value="{{$record->name}}"></input>	
 					
