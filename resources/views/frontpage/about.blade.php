@@ -13,9 +13,12 @@
 	
 	<h1>@LANG('ui.About')</h1>
 
+<!--------------------------------------------------------------------------------------->
+<!-- Banner Ad GYG -->
+<!--------------------------------------------------------------------------------------->
 	<div class="text-center">
-		<a target="_blank" href="{{AFFLINK_BOOKING}}">
-			<img style="width:100%; max-width:500px;" src="/img/banners/banner-booking-about.png" />
+		<a target="_blank" href="{{AFFLINK_GYG}}">
+			<img style="width:100%; max-width:500px;" src="/img/banners/banner-fp-gyg.png" />
 		</a>
 	</div>
 
@@ -147,6 +150,15 @@
 			<img style="max-width:98%; height:300px" src="{{$image}}" title="@LANG('content.About Page Image')" />
 		</div>	
 	@endif
+		
+<!--------------------------------------------------------------------------------------->
+<!-- Banner Ad Booking -->
+<!--------------------------------------------------------------------------------------->		
+	<div class="text-center" style="margin: 20px 0" >
+		<a target="_blank" href="{{AFFLINK_BOOKING}}">
+			<img style="width:100%; max-width:500px;" src="/img/banners/banner-booking-about.png" />
+		</a>
+	</div>
 		
 <!--------------------------------------------------------------------------------------->
 <!-- Countries Visited -->

@@ -144,11 +144,14 @@ class FrontPageController extends Controller
 			->limit(5)
 			->get();
 		
-		$maxTextLength = 100;	
-		for($i = 0; $i < count($comments); $i++)
+		if (false) // old code to only show first part of comment
 		{
-			if (strlen($comments[$i]->comment) > $maxTextLength)
-				$comments[$i]->comment = substr($comments[$i]->comment, 0, $maxTextLength) . '...';
+			$maxTextLength = 100;	
+			for($i = 0; $i < count($comments); $i++)
+			{
+				if (strlen($comments[$i]->comment) > $maxTextLength)
+					$comments[$i]->comment = substr($comments[$i]->comment, 0, $maxTextLength) . '...';
+			}
 		}
 
 		//

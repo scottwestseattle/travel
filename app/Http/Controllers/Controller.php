@@ -37,6 +37,7 @@ define('BODY_PLACEHODER', '[[body]]'); // tag that gets replaced with the body o
 
 // Affiliate Links
 define('AFFLINK_BOOKING', 'https://www.dpbolvw.net/click-101854777-17370156');
+define('AFFLINK_GYG', 'https://www.getyourguide.com/?partner_id=RTJHCDQ&utm_medium=online_publisher&placement=banner');
 
 // photos
 define('TOUR_PHOTOS_PATH', '/public/img/tours/');
